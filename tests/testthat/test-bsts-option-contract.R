@@ -47,10 +47,9 @@ test_that("BSTS active controls, wrapper arguments, and R option keys agree", {
   active <- setdiff(qml$names, c("allVariablesList", "availableTerm", .bstsContractRowKeys))
   wrapper <- formals(jaspTimeSeries::bayesianStateSpace)
   framework <- c("data", "version", "formula", "isNuisance", "plotWidth", "plotHeight")
-  # This pre-existing ignored argument is the sole syntax compatibility exception.
-  legacy <- "dynamicRegregressionLags"
-  expect_setequal(setdiff(names(wrapper), c(framework, legacy)), active)
-  expect_identical(eval(wrapper[[legacy]]), 0)
+  # The wrapper is generated from the form (update-wrappers workflow), so it has
+  # exactly the active controls: an inactive control cannot remain an argument.
+  expect_setequal(setdiff(names(wrapper), framework), active)
 
   namespace <- asNamespace("jaspTimeSeries")
   names <- c("bayesianStateSpaceInternal", grep("^\\.bsts", ls(namespace, all.names = TRUE), value = TRUE))
@@ -95,9 +94,14 @@ test_that("BSTS option naming preserves every QML and wrapper default", {
     else expect_identical(qml$defaults[[name]], value)
     expect_identical(wrapper[[name]], list(types = list(), value = value))
   }
+  # The generated defaults of the nested lists: modelTerms is a variables list
+  # whose rows are stored under "components", seasonalities a ComponentsList.
+  nestedDefaults <- list(
+    modelTerms    = list(optionKey = "components", types = list(), value = list()),
+    seasonalities = list())
   for (name in nested) {
     expect_null(qml$defaults[[name]])
-    expect_identical(wrapper[[name]], list())
+    expect_identical(wrapper[[name]], nestedDefaults[[name]])
   }
   # Row controls are initialized only when a seasonal component exists.
   # Let the real QML form populate an empty row rather than flattening its fields.
