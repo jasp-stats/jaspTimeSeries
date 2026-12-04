@@ -19,6 +19,7 @@ Form
         AssignedVariablesList
         {
             name: "time"
+            id: time
             label: qsTr("Time")
             allowedColumns: ["scale", "ordinal", "nominal"]
             singleVariable: true
