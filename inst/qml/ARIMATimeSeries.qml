@@ -111,7 +111,7 @@ Form
                 id:         intercept
                 label:      qsTr("Intercept")
                 checked:    true
-                enabled:    best.checked | (manual.checked & (d.value < 2 | D.value < 2))
+                enabled:    auto.checked || d.value + (seasonal.checked ? sD.value : 0) < 2
                 info:       qsTr("Include an intercept in the model.")
             }
             CheckBox
@@ -119,7 +119,7 @@ Form
                 name:   "seasonal"
                 id:     seasonal
                 label:  qsTr("Seasonal components")
-                info:   qsTr("Fit a seasonal ARIMA model. The period is the number of observations per seasonal cycle (e.g., 12 for monthly data with a yearly cycle) and must be at least 2. If the period is not known, a dominant period may be determined from a spectral analysis; if none is found, a nonseasonal model is fitted.")
+                info:   qsTr("Fit a seasonal ARIMA model. The period is the number of observations per seasonal cycle (e.g., 12 for monthly data with a yearly cycle). A period of 1 has no seasonal pattern: a nonseasonal model is fitted, and Manual seasonal orders above 0 require a period of at least 2. If the period is not known, a dominant period may be determined from a spectral analysis; if none is found, a nonseasonal model is fitted.")
                 RadioButtonGroup
                 {
                     name: "periodSpecification"

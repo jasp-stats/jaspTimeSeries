@@ -319,13 +319,29 @@ StationarityTimeSeries <- function(jaspResults, dataset, options) {
     )
   }
 
-  # The tests' reference distributions allow at most a constant and a linear
-  # trend. Removing a higher-degree polynomial fitted to the same data makes
-  # unit-root tests reject too often and KPSS too rarely.
+  # ADF, PP and KPSS Trend include a constant and a linear trend, KPSS Level only
+  # a constant, so removing a trend within those terms leaves their statistics
+  # unchanged. A removed trend beyond them was fitted to the same data, which
+  # invalidates the reference distributions: unit-root tests reject too often
+  # and KPSS too rarely. After a linear trend is removed, KPSS Level equals the
+  # KPSS Trend statistic but keeps the level table, so it almost never rejects.
+  # Differencing (at any lag) after detrending lowers the removed polynomial's
+  # degree by one per difference. This is exact without internal missing values.
   degree <- .tsDetrendDegree(jaspResults, options)
-  if (!is.null(degree) && degree >= 2)
-    stationaryTable$addFootnote(gettextf("These p-values assume at most a linear trend. After removing a polynomial trend of degree %i they are not valid.", as.integer(degree)),
-      colNames = "p")
+  if (!is.null(degree)) {
+    differences <- if (options[["difference"]]) options[["differenceOrder"]] else 0L
+    effectiveDegree <- degree - differences
+    if (effectiveDegree >= 2) {
+      message <- if (differences == 0)
+        gettextf("These p-values assume at most a linear trend. After removing a polynomial trend of degree %i they are not valid.", as.integer(degree))
+      else
+        gettextf("These p-values assume at most a linear trend. After removing a polynomial trend of degree %1$i, which still has degree %2$i after differencing, they are not valid.", as.integer(degree), as.integer(effectiveDegree))
+      stationaryTable$addFootnote(message, colNames = "p")
+    } else if (effectiveDegree == 1 && options[["kpssLevel"]]) {
+      stationaryTable$addFootnote(gettext("The KPSS Level p-value assumes that only the mean was removed. The removed polynomial trend still contains a linear trend fitted to the data (after any differencing), so this p-value is too large and the test almost never rejects. Use the KPSS Trend test instead."),
+        colNames = "p", rowNames = "kpssLevel")
+    }
+  }
 }
 
 # Degree of the polynomial removed by detrending: the custom degree, or the

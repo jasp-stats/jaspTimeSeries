@@ -135,8 +135,13 @@ ARIMATimeSeries <- function(jaspResults, dataset, options) {
 }
 
 # A seasonal period of 1 makes every seasonal lag equal the nonseasonal lag, so
-# seasonal and nonseasonal terms are not identified. Require a period of at
-# least 2; when no dominant period is found, fit the nonseasonal model instead.
+# the series has no seasonal pattern. Seasonal AR, MA or differencing terms
+# would duplicate the nonseasonal lag-1 terms: AR and MA terms are not
+# identified alongside p and q, and forecast reports such fits under p, d and q
+# only. A Manual model with seasonal orders above 0 therefore needs a period of
+# at least 2. Otherwise (Best fitting, whose auto.arima ignores seasonality at
+# frequency 1, or seasonal orders of 0) the identical nonseasonal model is
+# fitted with a note, as when no dominant period is found.
 .tsArimaSeasonalPeriod <- function(y, options) {
   if (!options[["seasonal"]])
     return(list(seasonal = FALSE, m = 1, note = NULL))
@@ -150,9 +155,14 @@ ARIMATimeSeries <- function(jaspResults, dataset, options) {
   }
 
   m <- options[["m"]]
-  if (m < 2)
-    .quitAnalysis(gettext("The seasonal period must be at least 2. With a period of 1, the seasonal terms repeat the nonseasonal lag-1 terms and cannot be estimated separately. Set the period to the number of observations per cycle (e.g., 12 for monthly data with a yearly cycle), or disable seasonal components."))
-  list(seasonal = TRUE, m = m, note = NULL)
+  if (m >= 2)
+    return(list(seasonal = TRUE, m = m, note = NULL))
+
+  seasonalOrders <- options[["P"]] + options[["D"]] + options[["Q"]]
+  if (options[["modelSpecification"]] == "custom" && seasonalOrders > 0)
+    .quitAnalysis(gettext("The seasonal period must be at least 2 when a seasonal order (P, D or Q) is larger than 0. With a period of 1, the seasonal terms repeat the nonseasonal lag-1 terms and cannot be estimated or reported separately. Set the period to the number of observations per cycle (e.g., 12 for monthly data with a yearly cycle), set the seasonal orders to 0, or disable seasonal components."))
+  list(seasonal = FALSE, m = 1,
+       note = gettext("A seasonal period of 1 has no seasonal pattern, so a nonseasonal model was fitted."))
 }
 
 .tsCreateTableModel <- function(jaspResults, fit, dataset, options, ready, position, dependencies) {

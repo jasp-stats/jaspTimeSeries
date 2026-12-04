@@ -276,9 +276,10 @@ bayesianStateSpaceInternal <- function(jaspResults, dataset, options) {
   }
 
 
-  # NULL unless a predictor is added to the null model; bsts then applies its
-  # default inclusion probabilities from expected.model.size itself.
-  inclusion <- .bstsPriorInclusionProbabilities(formula, dataset, options)
+  # NULL when the model has a level component and no predictor is added to the
+  # null model; bsts then applies its default inclusion probabilities from
+  # expected.model.size itself.
+  inclusion <- .bstsPriorInclusionProbabilities(formula, dataset, options, ss)
 
   model <- tryCatch(bsts::bsts(formula = formula,
                       data=dataset,
@@ -301,48 +302,66 @@ bayesianStateSpaceInternal <- function(jaspResults, dataset, options) {
   )
 
   attr(model, "bstsNullModelColumns") <- inclusion$nullModelColumns
+  attr(model, "bstsInterceptInNullModel") <- inclusion$interceptColumn
   return(model)
 }
 
-# Predictors added to the null model are in every model: all of their design
-# columns (factor dummies, interaction columns) get prior inclusion probability
-# 1. The inclusion Bayes factors of the other predictors then compare models
-# with and without them, all containing the null-model predictors. Every other
-# column keeps BoomSpikeSlab's default: expected size divided by the number of
-# design columns (intercept included), or 1 when the size reaches that number.
-# The design matrix is built exactly as bsts builds it.
-.bstsPriorInclusionProbabilities <- function(formula, dataset, options) {
+# The null model contains the state components, the intercept and the
+# predictors added to it; these get prior inclusion probability 1 on all of
+# their design columns (factor dummies, interaction columns). The inclusion
+# Bayes factors of the other predictors then compare models with and without
+# them, all containing the null model, as in Bayesian linear regression.
+# With a level component, bsts absorbs the intercept into the level instead,
+# so its column keeps the default. Every other column keeps BoomSpikeSlab's
+# default: expected size divided by the number of design columns (intercept
+# included), or 1 when the size reaches that number. NULL when nothing differs
+# from that default, so bsts applies it itself. The design matrix is built
+# exactly as bsts builds it.
+.bstsPriorInclusionProbabilities <- function(formula, dataset, options, stateSpecification) {
   if (!inherits(formula, "formula")) return(NULL)
   size <- options[["expectedPredictors"]]
   if (length(size) != 1L || !is.finite(size) || size <= 0)
     .quitAnalysis(gettext("The expected number of predictors must be larger than 0."))
 
   nullTerms <- Filter(function(term) isTRUE(term$isNuisance), options[["modelTerms"]])
-  if (!length(nullTerms)) return(NULL)
+  forceIntercept <- !.bstsHasLevelComponent(stateSpecification)
+  if (!length(nullTerms) && !forceIntercept) return(NULL)
 
   frame <- stats::model.frame(formula, data = dataset, na.action = stats::na.pass, drop.unused.levels = TRUE)
   formulaTerms <- attr(frame, "terms")
   design <- stats::model.matrix(formulaTerms, frame)
 
-  # Match ticked terms to the formula's terms by their set of variables, not by
-  # label: R orders the variables of an interaction itself, so a term stored
-  # as "z:x" can appear in the formula as "x:z".
-  termVariables <- attr(formulaTerms, "factors")
-  formulaTermSets <- lapply(colnames(termVariables), function(label)
-    sort(rownames(termVariables)[termVariables[, label] > 0]))
-  nullTermSets <- lapply(nullTerms, function(term) sort(unlist(term$components)))
-  matched <- match(nullTermSets, formulaTermSets)
-  if (anyNA(matched)) {
-    missingTerms <- vapply(nullTerms[is.na(matched)], function(term) paste(unlist(term$components), collapse = ":"), character(1))
-    .quitAnalysis(gettextf("The following terms added to the null model are not part of the model: %s.", paste(missingTerms, collapse = ", ")))
+  nullModelColumns <- rep(FALSE, ncol(design))
+  if (length(nullTerms)) {
+    # Match ticked terms to the formula's terms by their set of variables, not by
+    # label: R orders the variables of an interaction itself, so a term stored
+    # as "z:x" can appear in the formula as "x:z".
+    termVariables <- attr(formulaTerms, "factors")
+    formulaTermSets <- lapply(colnames(termVariables), function(label)
+      sort(rownames(termVariables)[termVariables[, label] > 0]))
+    nullTermSets <- lapply(nullTerms, function(term) sort(unlist(term$components)))
+    matched <- match(nullTermSets, formulaTermSets)
+    if (anyNA(matched)) {
+      missingTerms <- vapply(nullTerms[is.na(matched)], function(term) paste(unlist(term$components), collapse = ":"),
+                             character(1))
+      .quitAnalysis(gettextf("The following terms added to the null model are not part of the model: %s.", paste(missingTerms, collapse = ", ")))
+    }
+    nullLabels <- colnames(termVariables)[matched]
+    nullModelColumns <- attr(design, "assign") %in% match(nullLabels, attr(formulaTerms, "term.labels"))
   }
-  nullLabels <- colnames(termVariables)[matched]
+  interceptColumn <- forceIntercept & attr(design, "assign") == 0L
 
   nColumns <- ncol(design)
   probabilities <- rep(if (size < nColumns) size / nColumns else 1, nColumns)
-  nullModelColumns <- attr(design, "assign") %in% match(nullLabels, attr(formulaTerms, "term.labels"))
-  probabilities[nullModelColumns] <- 1
-  list(probabilities = probabilities, nullModelColumns = nullModelColumns)
+  probabilities[nullModelColumns | interceptColumn] <- 1
+  list(probabilities = probabilities, nullModelColumns = nullModelColumns, interceptColumn = interceptColumn)
+}
+
+# bsts names the local level, local linear trend and semi-local linear trend
+# components all "trend"; user-facing text calls this the level component.
+.bstsHasLevelComponent <- function(stateSpecification) {
+  stateNames <- vapply(stateSpecification, function(state) as.character(state$name)[1L], character(1))
+  "trend" %in% stateNames
 }
 
 
@@ -569,6 +588,8 @@ quantInv <- function(distr, value){
   res$absorbed <- .bstsAbsorbedInterceptColumn(bstsResults)
   nullModel <- attr(bstsResults, "bstsNullModelColumns")
   res$inNullModel <- if (length(nullModel) == nrow(res)) nullModel else FALSE
+  nullModelIntercept <- attr(bstsResults, "bstsInterceptInNullModel")
+  res$nullModelIntercept <- if (length(nullModelIntercept) == nrow(res)) nullModelIntercept else FALSE
 
   ci <- options$posteriorSummaryCiLevel
   coefficients <- bstsResults$coefficients[.bstsRetainedDraws(bstsResults, options$burn), , drop = FALSE]
@@ -595,7 +616,8 @@ quantInv <- function(distr, value){
 
     bstsCoefficientTable$addRows(row, rowNames = coefficient)
 
-    note <- .bstsInclusionBayesFactorNote(absorbed, res$priorInc[i], res$inc.prob[i], nRetained, res$inNullModel[i])
+    note <- .bstsInclusionBayesFactorNote(absorbed, res$priorInc[i], res$inc.prob[i], nRetained, res$inNullModel[i],
+                                          res$nullModelIntercept[i])
     if (!is.null(note))
       bstsCoefficientTable$addFootnote(note$message, rowNames = coefficient, colNames = note$colNames)
   }
@@ -633,17 +655,20 @@ quantInv <- function(distr, value){
   nColumns <- ncol(bstsResults$coefficients)
   absorbed <- rep(FALSE, nColumns)
   if (is.null(predictors) || ncol(predictors) != nColumns) return(absorbed)
-  stateNames <- vapply(bstsResults$state.specification, function(state) as.character(state$name)[1L], character(1))
-  if (!"trend" %in% stateNames) return(absorbed)
+  if (!.bstsHasLevelComponent(bstsResults$state.specification)) return(absorbed)
   allOnes <- apply(predictors, 2, function(column) all(column == 1))
   if (any(allOnes)) absorbed[match(TRUE, allOnes)] <- TRUE
   absorbed
 }
 
-.bstsInclusionBayesFactorNote <- function(absorbed, priorInclusion, posteriorInclusion, nRetained, inNullModel = FALSE) {
+.bstsInclusionBayesFactorNote <- function(absorbed, priorInclusion, posteriorInclusion, nRetained, inNullModel = FALSE,
+                                          nullModelIntercept = FALSE) {
   if (absorbed)
     return(list(colNames = c("priorIncP", "postIncP", "BFinc", "mean", "sd", "lowerCri", "upperCri"),
                 message = gettext("The intercept is absorbed into the level component (local level, local linear trend or semi-local linear trend), so its regression coefficient is zero in every draw. Inclusion probabilities, the inclusion Bayes factor and coefficient estimates do not apply; the intercept's contribution is part of the level.")))
+  if (isTRUE(nullModelIntercept))
+    return(list(colNames = "BFinc",
+                message = gettext("Without a level component (local level, local linear trend or semi-local linear trend), the intercept is part of the null model, as in Bayesian linear regression: it is included in every model (prior inclusion probability 1) and has no inclusion Bayes factor. The inclusion Bayes factors of the predictors compare models that all include it.")))
   # bsts sets the prior to 0 for a column that is zero in every observation,
   # also when that column belongs to a term added to the null model.
   if (isTRUE(priorInclusion <= 0))
