@@ -2,8 +2,7 @@ context("Stationarity Time Series")
 
 # An explicit CSV path preserves date labels; basename lookup uses fread(),
 # whose IDate column the current native bridge imports as integer day counts.
-webpageVisitsFile <- system.file("jaspData", "JASP Webpage Visits.csv",
-                                package = "jaspTools", mustWork = TRUE)
+webpageVisitsFile <- testthat::test_path("JASP Webpage Visits.csv")
 
 options <- jaspTools::analysisOptions("StationarityTimeSeries")
 # This plot fixture does not write transformed values back to the data.
