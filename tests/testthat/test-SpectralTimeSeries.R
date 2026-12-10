@@ -7,7 +7,7 @@ options$taper <- 0.2
 options$pinkNoise <- TRUE
 options$kernelTerm <- list(list(kernelDimension = 2))
 set.seed(1)
-results <- jaspTools::runAnalysis("SpectralTimeSeries", "JASP Webpage Visits.csv", options)
+results <- jaspTools::runAnalysis("SpectralTimeSeries", testthat::test_path("JASP Webpage Visits.csv"), options)
 
 
 test_that("Spectral Density table results match", {
