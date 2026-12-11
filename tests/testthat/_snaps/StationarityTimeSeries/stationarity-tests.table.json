@@ -1,0 +1,133 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lag": 6,
+      "null": "Non-stationary",
+      "p": 0.36152640928287283,
+      "statistic": -2.5092147622852448,
+      "test": "Augmented Dickey-Fuller t"
+    },
+    {
+      ".footnotes": {
+        "p": [
+          1
+        ]
+      },
+      "lag": 5,
+      "null": "Non-stationary",
+      "p": 0.01,
+      "statistic": -79.36800793692558,
+      "test": "Phillips-Perron regression coefficient ρ"
+    },
+    {
+      ".footnotes": {
+        "p": [
+          1
+        ]
+      },
+      "lag": 5,
+      "null": "Non-stationary",
+      "p": 0.01,
+      "statistic": -8.285070806033517,
+      "test": "Phillips-Perron studentized τ"
+    },
+    {
+      ".footnotes": {
+        "p": [
+          2
+        ]
+      },
+      "lag": 5,
+      "null": "Level stationary",
+      "p": 0.1,
+      "statistic": 0.04959622548052409,
+      "test": "Kwiatkowski-Phillips-Schmidt-Shin Level η"
+    },
+    {
+      ".footnotes": {
+        "p": [
+          2
+        ]
+      },
+      "lag": 5,
+      "null": "Trend stationary",
+      "p": 0.1,
+      "statistic": 0.0495962254805241,
+      "test": "Kwiatkowski-Phillips-Schmidt-Shin Trend η"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": [
+        "p"
+      ],
+      "myOrder": 13,
+      "rows": null,
+      "symbol": 0,
+      "text": "These p-values assume at most a linear trend. After removing a polynomial trend of degree 5 they are not valid."
+    },
+    {
+      "cols": [
+        "p"
+      ],
+      "myOrder": 23,
+      "rows": [
+        "ppRegression",
+        "ppStudentized"
+      ],
+      "symbol": 1,
+      "text": "The p-value is actually less than p-value shown (see Help file)."
+    },
+    {
+      "cols": [
+        "p"
+      ],
+      "myOrder": 43,
+      "rows": [
+        "kpssLevel",
+        "kpssTrend"
+      ],
+      "symbol": 2,
+      "text": "The p-value is actually greater than p-value shown (see Help file)."
+    }
+  ],
+  "name": "stationaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "statistic",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "name": "lag",
+        "title": "Truncation lag parameter",
+        "type": "integer"
+      },
+      {
+        ".footnotes": [
+          0
+        ],
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "name": "null",
+        "title": "H<U+2080>",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Stationarity Tests"
+}
