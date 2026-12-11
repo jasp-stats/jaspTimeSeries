@@ -1,0 +1,52 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "R2": 0.0021385317223165945,
+      "predSd": 1.0755654786761994,
+      "relGof": 0.5345198421385404,
+      "resSd": 1.0572807618717242
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "1 MCMC draws out of 10 are discarded as burn in.\nThe local level component has been selected (by default). If you wish to adjust the model, you can do so under 'Model Components'."
+    }
+  ],
+  "name": "bstsMainContainer_bstsModelSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "resSd",
+        "title": "Residual SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "predSd",
+        "title": "Prediction SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "R2",
+        "title": "R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "relGof",
+        "title": "Harvey's goodness of fit",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model Summary"
+}
