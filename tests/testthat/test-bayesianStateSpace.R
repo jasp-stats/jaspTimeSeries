@@ -287,10 +287,15 @@ test_that("Prediction plot matches", {
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- runBsts("bayesianStateSpace", "bstsTest.csv", options)
-      table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-      jaspTools::expect_equal_tables(table,
-                                     list(0.314607509367699, 1.05068512793848, 0.543107992387219, 0.876243631114363
-                                     ))
+      snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+      if (Sys.info()[["sysname"]] == "Linux") {
+        jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-ar-manual-summary-", tolower(dateTimeVarNames[i])))
+      } else {
+        table <- snapshotTable[["data"]]
+        jaspTools::expect_equal_tables(table,
+                                       list(0.314607509367699, 1.05068512793848, 0.543107992387219, 0.876243631114363
+                                       ))
+      }
     }
 
   })
@@ -309,10 +314,15 @@ test_that("Prediction plot matches", {
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- runBsts("bayesianStateSpace", "bstsTest.csv", options)
-      table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-      jaspTools::expect_equal_tables(table,
-                                     list(0.549871515593311, 1.05769993725513, 0.539387282554917, 0.710106440387526
-                                     ))
+      snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+      if (Sys.info()[["sysname"]] == "Linux") {
+        jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-ar-automatic-summary-", tolower(dateTimeVarNames[i])))
+      } else {
+        table <- snapshotTable[["data"]]
+        jaspTools::expect_equal_tables(table,
+                                       list(0.549871515593311, 1.05769993725513, 0.539387282554917, 0.710106440387526
+                                       ))
+      }
     }
 
   })
@@ -329,10 +339,15 @@ test_that("Prediction plot matches", {
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- runBsts("bayesianStateSpace", "bstsTest.csv", options)
-      table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-      jaspTools::expect_equal_tables(table,
-                                     list(-0.0762491443534843, 1.09400650414813, 0.519902709350384, 1.09802344438273
-                                     ))
+      snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+      if (Sys.info()[["sysname"]] == "Linux") {
+        jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-level-summary-", tolower(dateTimeVarNames[i])))
+      } else {
+        table <- snapshotTable[["data"]]
+        jaspTools::expect_equal_tables(table,
+                                       list(-0.0762491443534843, 1.09400650414813, 0.519902709350384, 1.09802344438273
+                                       ))
+      }
     }
 
   })
@@ -350,10 +365,15 @@ test_that("Prediction plot matches", {
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- runBsts("bayesianStateSpace", "bstsTest.csv", options)
-      table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-      jaspTools::expect_equal_tables(table,
-                                     list(-0.110766726762034, 1.20050404586317, 0.423811661472609, 1.11549244792232
-                                     ))
+      snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+      if (Sys.info()[["sysname"]] == "Linux") {
+        jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-linear-trend-summary-", tolower(dateTimeVarNames[i])))
+      } else {
+        table <- snapshotTable[["data"]]
+        jaspTools::expect_equal_tables(table,
+                                       list(-0.110766726762034, 1.20050404586317, 0.423811661472609, 1.11549244792232
+                                       ))
+      }
     }
 
   })
@@ -369,10 +389,15 @@ test_that("Prediction plot matches", {
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- runBsts("bayesianStateSpace", "bstsTest.csv", options)
-      table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-      jaspTools::expect_equal_tables(table,
-                                     list(-0.0762491443534843, 1.09400650414813, 0.519902709350384, 1.09802344438273
-                                     ))
+      snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+      if (Sys.info()[["sysname"]] == "Linux") {
+        jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-semi-local-linear-trend-summary-", tolower(dateTimeVarNames[i])))
+      } else {
+        table <- snapshotTable[["data"]]
+        jaspTools::expect_equal_tables(table,
+                                       list(-0.0762491443534843, 1.09400650414813, 0.519902709350384, 1.09802344438273
+                                       ))
+      }
     }
 
   })
@@ -396,10 +421,15 @@ test_that("Prediction plot matches", {
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- runBsts("bayesianStateSpace", "bstsTest.csv", options)
-      table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-      jaspTools::expect_equal_tables(table,
-                                     list(-0.0781263744430147, 1.12728326564074, 0.490397326469068, 1.09898063195421
-                                     ))
+      snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+      if (Sys.info()[["sysname"]] == "Linux") {
+        jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-seasonal-summary-", tolower(dateTimeVarNames[i])))
+      } else {
+        table <- snapshotTable[["data"]]
+        jaspTools::expect_equal_tables(table,
+                                       list(-0.0781263744430147, 1.12728326564074, 0.490397326469068, 1.09898063195421
+                                       ))
+      }
     }
 
   })
@@ -424,10 +454,15 @@ test_that("Prediction plot matches", {
       options$time <- dateTimeVarNames[i]
       results <- runBsts("bayesianStateSpace", "bstsTest.csv", options)
 
-      table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-      jaspTools::expect_equal_tables(table,
-                                     list(0.00213853172231659, 1.0755654786762, 0.53451984213854, 1.05728076187172
-                                     ))
+      snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+      if (Sys.info()[["sysname"]] == "Linux") {
+        jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-level-covariates-summary-", tolower(dateTimeVarNames[i])))
+      } else {
+        table <- snapshotTable[["data"]]
+        jaspTools::expect_equal_tables(table,
+                                       list(0.00213853172231659, 1.0755654786762, 0.53451984213854, 1.05728076187172
+                                       ))
+      }
     }
 
   })
@@ -437,12 +472,17 @@ test_that("Prediction plot matches", {
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- runBsts("bayesianStateSpace", "bstsTest.csv", options)
-      table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsCoefficientSummaryTable"]][["data"]]
-      jaspTools::expect_equal_tables(table,
-                                     list(1, "", "contcor1", 0.0429510436385786, 0.275790341778563,
-                                          1, 1, 0.142009518230305, 0.435037630573049, 1, "", "contcor2",
-                                          -0.322952545322784, -0.173635046880455, 1, 1, 0.105996027757027,
-                                          -0.0292218650017882, 2, 2, 2, 2, 2, 2, 2, "", "(Intercept)", "", "", "", "", "", ""))
+      snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsCoefficientSummaryTable"]]
+      if (Sys.info()[["sysname"]] == "Linux") {
+        jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-level-covariates-coefficients-", tolower(dateTimeVarNames[i])))
+      } else {
+        table <- snapshotTable[["data"]]
+        jaspTools::expect_equal_tables(table,
+                                       list(1, "", "contcor1", 0.0429510436385786, 0.275790341778563,
+                                            1, 1, 0.142009518230305, 0.435037630573049, 1, "", "contcor2",
+                                            -0.322952545322784, -0.173635046880455, 1, 1, 0.105996027757027,
+                                            -0.0292218650017882, 2, 2, 2, 2, 2, 2, 2, "", "(Intercept)", "", "", "", "", "", ""))
+      }
 
     }
 
@@ -469,10 +509,15 @@ test_that("Prediction plot matches", {
       options$time <- dateTimeVarNames[i]
       results <- runBsts("bayesianStateSpace", "bstsTest.csv", options)
 
-      table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]][["data"]]
-      jaspTools::expect_equal_tables(table,
-                                     list(0.0153869242271224, 1.06857850992189, 0.542811453062196, 1.05023866481121
-                                     ))
+      snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsModelSummaryTable"]]
+      if (Sys.info()[["sysname"]] == "Linux") {
+        jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-level-fixed-factors-summary-", tolower(dateTimeVarNames[i])))
+      } else {
+        table <- snapshotTable[["data"]]
+        jaspTools::expect_equal_tables(table,
+                                       list(0.0153869242271224, 1.06857850992189, 0.542811453062196, 1.05023866481121
+                                       ))
+      }
     }
 
   })
@@ -482,12 +527,17 @@ test_that("Prediction plot matches", {
     for (i in 1:6){
       options$time <- dateTimeVarNames[i]
       results <- runBsts("bayesianStateSpace", "bstsTest.csv", options)
-      table <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsCoefficientSummaryTable"]][["data"]]
-      jaspTools::expect_equal_tables(table,
-                                     list(1, "", "facGenderm", 0.136009570139266, 0.461928614855287,
-                                          1, 1, 0.220891318762768, 0.744007895018616, 1, "", "facExperimexperimental",
-                                          -0.276943358988277, -0.0501265437197341, 1, 1, 0.163978897116324,
-                                          0.17497797444898, 2, 2, 2, 2, 2, 2, 2, "", "(Intercept)", "", "", "", "", "", ""))
+      snapshotTable <- results[["results"]][["bstsMainContainer"]][["collection"]][["bstsMainContainer_bstsCoefficientSummaryTable"]]
+      if (Sys.info()[["sysname"]] == "Linux") {
+        jaspTools::expect_snapshot_table(snapshotTable, paste0("linux-local-level-fixed-factors-coefficients-", tolower(dateTimeVarNames[i])))
+      } else {
+        table <- snapshotTable[["data"]]
+        jaspTools::expect_equal_tables(table,
+                                       list(1, "", "facGenderm", 0.136009570139266, 0.461928614855287,
+                                            1, 1, 0.220891318762768, 0.744007895018616, 1, "", "facExperimexperimental",
+                                            -0.276943358988277, -0.0501265437197341, 1, 1, 0.163978897116324,
+                                            0.17497797444898, 2, 2, 2, 2, 2, 2, 2, "", "(Intercept)", "", "", "", "", "", ""))
+      }
 
     }
 
