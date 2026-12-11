@@ -73,7 +73,12 @@ results <- jaspTools::runAnalysis("ARIMATimeSeries", webpageVisitsFile, options)
 
 test_that("Coefficients table results match", {
   table <- results[["results"]][["coefTable"]]
-  jaspTools::expect_snapshot_table(table, "coefficients-2")
+  # With forecast 9.0.2 the seasonal fit with drift shows small numerical
+  # differences across Windows and Ubuntu. Keep p-value comparisons relative.
+  jaspTools::expect_snapshot_table(table, "coefficients-2", columns = list(
+    estimate = list(rtol = 1e-7), SE = list(rtol = 3e-6), t = list(rtol = 3e-6),
+    p = list(rtol = 1.2e-6, atol = 0), lower = list(rtol = 1.5e-6), upper = list(rtol = 4e-7)
+  ))
 })
 
 test_that("Forecast Time Series Plot matches", {
@@ -84,7 +89,8 @@ test_that("Forecast Time Series Plot matches", {
 
 test_that("Forecasts table results match", {
   table <- results[["results"]][["forecastTable"]]
-  jaspTools::expect_snapshot_table(table, "forecasts")
+  # The largest relative difference in forecasts and intervals was 2.67e-8.
+  jaspTools::expect_snapshot_table(table, "forecasts", rtol = 3e-8)
 })
 
 test_that("Model Summary table results match", {
