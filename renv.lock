@@ -41,11 +41,17 @@
     "BoomSpikeSlab": {
       "Package": "BoomSpikeSlab",
       "Version": "1.2.7",
-      "Source": "Repository",
+      "Source": "GitHub",
       "Requirements": [
         "Boom",
         "R"
-      ]
+      ],
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteUsername": "cran",
+      "RemoteRepo": "BoomSpikeSlab",
+      "RemoteRef": "d1e93a1a39ebcd4318ff5183fce38ee5cc96a37f",
+      "RemoteSha": "d1e93a1a39ebcd4318ff5183fce38ee5cc96a37f"
     },
     "brio": {
       "Package": "brio",
@@ -740,14 +746,20 @@
     "bsts": {
       "Package": "bsts",
       "Version": "0.9.11",
-      "Source": "Repository",
+      "Source": "GitHub",
       "Requirements": [
         "Boom",
         "BoomSpikeSlab",
         "R",
         "xts",
         "zoo"
-      ]
+      ],
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteUsername": "cran",
+      "RemoteRepo": "bsts",
+      "RemoteRef": "9e0414e2031200f4fc87e3d55a298e187a0da622",
+      "RemoteSha": "9e0414e2031200f4fc87e3d55a298e187a0da622"
     },
     "cachem": {
       "Package": "cachem",
