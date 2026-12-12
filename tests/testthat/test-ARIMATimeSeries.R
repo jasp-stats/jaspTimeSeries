@@ -2,8 +2,7 @@ context("ARIMA Time Series")
 
 # An explicit CSV path preserves date labels; basename lookup uses fread(),
 # whose IDate column the current native bridge imports as integer day counts.
-webpageVisitsFile <- system.file("jaspData", "JASP Webpage Visits.csv",
-                                package = "jaspTools", mustWork = TRUE)
+webpageVisitsFile <- testthat::test_path("fixtures", "JASP Webpage Visits.csv")
 
 # test with covariate
 options <- jaspTools::analysisOptions("ARIMATimeSeries")

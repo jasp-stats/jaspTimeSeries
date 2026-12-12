@@ -9,7 +9,7 @@ options$pacf <- TRUE
 set.seed(1)
 # An explicit CSV path preserves the date strings. The built-in-name loader
 # uses fread(), whose IDate column reaches the native bridge as numeric days.
-dataset <- system.file("jaspData", "JASP Webpage Visits.csv", package = "jaspTools", mustWork = TRUE)
+dataset <- testthat::test_path("fixtures", "JASP Webpage Visits.csv")
 results <- jaspTools::runAnalysis("DescriptivesTimeSeries", dataset, options)
 
 
