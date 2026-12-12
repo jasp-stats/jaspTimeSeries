@@ -128,10 +128,40 @@ ARIMATimeSeriesInternal <- function(jaspResults, dataset, options) {
 
     if (jaspBase::isTryError(fit)) .quitAnalysis(gettext("The ARIMA model could not be fit."))
 
+    if (options[["modelSpecification"]] == "auto") {
+      observed <- .tsArimaObservationSeries(fit, y)
+      if (length(observed) > length(fit$x))
+        attr(fit, "tsArimaObservationSeries") <- observed
+    }
+
     attr(fit, "tsSeasonalNote") <- period$note
     jaspResults[["arimaResult"]] <- createJaspState(fit)
     jaspResults[["arimaResult"]]$dependOn(dependencies)
   }
+}
+
+.tsArimaObservationSeries <- function(fit, original = NULL) {
+  x <- fit$x
+  if (is.null(original)) {
+    observed <- attr(fit, "tsArimaObservationSeries", exact = TRUE)
+    return(if (is.null(observed)) x else observed)
+  }
+
+  # forecast 9.1.0 stores the trimmed input. Keep it intact for forecasting drift.
+  dropped <- length(original) - length(x)
+  if (dropped <= 0L || !stats::is.ts(original) || !stats::is.ts(x) ||
+      is.na(x[1L]) || !all(is.na(original[seq_len(dropped)])))
+    return(x)
+
+  originalSpan <- stats::tsp(original)
+  fittedSpan <- stats::tsp(x)
+  expectedLimits <- originalSpan[1:2] + c(dropped / originalSpan[3L], 0)
+  suffix <- seq.int(dropped + 1L, length(original))
+  if (fittedSpan[3L] == originalSpan[3L] &&
+      isTRUE(all.equal(fittedSpan[1:2], expectedLimits, tolerance = 8 * .Machine$double.eps)) &&
+      identical(as.numeric(x), as.numeric(original[suffix])))
+    return(original)
+  x
 }
 
 # A seasonal period of 1 makes every seasonal lag equal the nonseasonal lag, so
@@ -339,11 +369,11 @@ ARIMATimeSeriesInternal <- function(jaspResults, dataset, options) {
   }
 }
 
-.tsResiduals <- function(fit) {
-  # auto.arima trims leading missing observations from its residual series.
+.tsResiduals <- function(fit, original = NULL) {
+  observed <- .tsArimaObservationSeries(fit, original)
   res <- stats::residuals(fit)
-  out <- rep(NA_real_, length(fit$x))
-  first <- round((stats::tsp(res)[1L] - stats::tsp(fit$x)[1L]) * stats::frequency(fit$x)) + 1L
+  out <- rep(NA_real_, length(observed))
+  first <- round((stats::tsp(res)[1L] - stats::tsp(observed)[1L]) * stats::frequency(observed)) + 1L
   out[first - 1L + seq_along(res)] <- as.numeric(res)
   out
 }

@@ -13,10 +13,10 @@ test_that("ARIMA residuals align to the original series across fitting modes and
     for (mode in names(fits)) {
       fit <- fits[[mode]]
       before <- serialize(fit, NULL)
-      actual <- residualsForRows(fit)
+      actual <- residualsForRows(fit, input)
       # Ordinary subtraction intersects ts ranges. Taking their union first
       # provides an independent oracle that retains the leading missing rows.
-      aligned <- stats::ts.union(observed = fit$x, fitted = stats::fitted(fit))
+      aligned <- stats::ts.union(observed = input, fitted = stats::fitted(fit))
       expected <- as.numeric(aligned[, "observed"] - aligned[, "fitted"])
       info <- paste(mode, "frequency", frequency, "leading missing", leading)
       expect_type(actual, "double")
@@ -30,4 +30,22 @@ test_that("ARIMA residuals align to the original series across fitting modes and
       expect_identical(serialize(fit, NULL), before, info = info)
     }
   }
+})
+
+test_that("ARIMA restores only a verified leading missing prefix", {
+  observationSeries <- getFromNamespace(".tsArimaObservationSeries", "jaspTimeSeries")
+  original <- stats::ts(c(NA_real_, NA_real_, 1:8), start = c(2001L, 3L), frequency = 12L)
+  x <- stats::ts(1:8, start = c(2001L, 5L), frequency = 12L)
+  expect_identical(observationSeries(list(x = x), original), original)
+
+  observedPrefix <- original
+  observedPrefix[1L] <- 9
+  differentResponse <- original
+  differentResponse[3L] <- 9
+  shifted <- stats::ts(as.numeric(x), start = c(2001L, 6L), frequency = 12L)
+  partiallyTrimmed <- stats::ts(c(NA_real_, as.numeric(x)), start = c(2001L, 4L), frequency = 12L)
+  expect_identical(observationSeries(list(x = x), observedPrefix), x)
+  expect_identical(observationSeries(list(x = x), differentResponse), x)
+  expect_identical(observationSeries(list(x = shifted), original), shifted)
+  expect_identical(observationSeries(list(x = partiallyTrimmed), original), partiallyTrimmed)
 })
