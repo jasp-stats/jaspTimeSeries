@@ -4,6 +4,28 @@ context("ARIMA Time Series")
 # whose IDate column the current native bridge imports as integer day counts.
 webpageVisitsFile <- testthat::test_path("fixtures", "JASP Webpage Visits.csv")
 
+reportArimaCoefficientDeltas <- function() {
+  path <- testthat::test_path("_snaps", "arimatimeseries")
+  reference <- file.path(path, "coefficients.table.json")
+  candidate <- file.path(path, "coefficients.table.new.json")
+  if (!file.exists(reference) || !file.exists(candidate)) return(invisible(NULL))
+
+  old <- jsonlite::fromJSON(reference)$data
+  new <- jsonlite::fromJSON(candidate)$data
+  if (!identical(old$coefficients, new$coefficients)) return(invisible(NULL))
+  for (field in c("estimate", "SE", "t", "p", "lower", "upper")) {
+    a <- old[[field]]
+    b <- new[[field]]
+    if (!is.numeric(a) || !is.numeric(b)) next
+    scale <- pmax(abs(a), abs(b))
+    relative <- ifelse(scale > 0, abs(b - a) / scale, 0)
+    row <- which.max(relative)
+    if (length(row) && relative[row] > 0)
+      cat(sprintf("ARIMA coefficients %s: %s has relative delta %.6g (signed difference %+.6g)\n",
+                  field, old$coefficients[row], relative[row], b[row] - a[row]))
+  }
+}
+
 # test with covariate
 options <- jaspTools::analysisOptions("ARIMATimeSeries")
 options$dependent <- "visits"
@@ -21,7 +43,16 @@ results <- jaspTools::runAnalysis("ARIMATimeSeries", webpageVisitsFile, options)
 
 test_that("Coefficients table results match", {
   table <- results[["results"]][["coefTable"]]
-  jaspTools::expect_snapshot_table(table, "coefficients")
+  # On macOS the MA(1) SE differs by 5.6e-8 relative. Bound the resulting
+  # shifts in t and the interval, and allow one rounding unit for the
+  # tail p-value. Keep the default estimate tolerance and exact p-value zeros.
+  withCallingHandlers(
+    jaspTools::expect_snapshot_table(table, "coefficients", columns = list(
+      SE = list(rtol = 1e-7), t = list(rtol = 1.2e-7), p = list(rtol = 1.3e-5, atol = 0),
+      lower = list(rtol = 6.5e-7), upper = list(rtol = 5e-7)
+    )),
+    expectation_failure = function(failure) reportArimaCoefficientDeltas()
+  )
 })
 
 test_that("Model Summary table results match", {
