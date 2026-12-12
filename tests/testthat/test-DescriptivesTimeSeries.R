@@ -9,7 +9,7 @@ options$pacf <- TRUE
 set.seed(1)
 # An explicit CSV path preserves the date strings. The built-in-name loader
 # uses fread(), whose IDate column reaches the native bridge as numeric days.
-dataset <- system.file("jaspData", "JASP Webpage Visits.csv", package = "jaspTools", mustWork = TRUE)
+dataset <- testthat::test_path("fixtures", "JASP Webpage Visits.csv")
 results <- jaspTools::runAnalysis("DescriptivesTimeSeries", dataset, options)
 
 
@@ -20,10 +20,8 @@ test_that("Autocorrelation Function plot matches", {
 })
 
 test_that("Descriptive Statistics table results match", {
-  table <- results[["results"]][["descriptivesTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.756356922794839, 3594, 4456, 1839.74007220217, 214, 0, 4242,
-                                      734.307307636129, 214, 277, 539207.222047821, "visits"))
+  table <- results[["results"]][["descriptivesTable"]]
+  jaspTools::expect_snapshot_table(table, "descriptive-statistics")
 })
 
 test_that("Lag Plot matches", {

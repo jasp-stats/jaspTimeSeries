@@ -1,0 +1,69 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "aic": 4444.896037386577,
+      "bic": 4452.144072398952,
+      "degree": 0
+    },
+    {
+      "aic": 4405.95422965815,
+      "bic": 4416.826282176712,
+      "degree": 1
+    },
+    {
+      "aic": 4406.103036310815,
+      "bic": 4420.599106335564,
+      "degree": 2
+    },
+    {
+      "aic": 4293.383831500301,
+      "bic": 4311.503919031238,
+      "degree": 3
+    },
+    {
+      "aic": 4286.712357087123,
+      "bic": 4308.456462124247,
+      "degree": 4
+    },
+    {
+      "aic": 4262.856633980851,
+      "bic": 4288.224756524162,
+      "degree": 5
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "A polynomial regression with a degree of 5 was fitted."
+    }
+  ],
+  "name": "polyTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "degree",
+        "title": "Degree",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "aic",
+        "title": "AIC",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "bic",
+        "title": "BIC",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Detrend using linear regression"
+}

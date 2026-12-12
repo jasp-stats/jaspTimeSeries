@@ -1,0 +1,162 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".footnotes": {
+        "BFinc": [
+          1
+        ]
+      },
+      "BFinc": "",
+      "coef": "contcor1",
+      "lowerCri": 0.04295104363857852,
+      "mean": 0.2757903417785634,
+      "postIncP": 1,
+      "priorIncP": 1,
+      "sd": 0.1420095182303047,
+      "upperCri": 0.4350376305730487
+    },
+    {
+      ".footnotes": {
+        "BFinc": [
+          1
+        ]
+      },
+      "BFinc": "",
+      "coef": "contcor2",
+      "lowerCri": -0.32295254532278417,
+      "mean": -0.17363504688045467,
+      "postIncP": 1,
+      "priorIncP": 1,
+      "sd": 0.10599602775702724,
+      "upperCri": -0.02922186500178811
+    },
+    {
+      ".footnotes": {
+        "BFinc": [
+          2
+        ],
+        "lowerCri": [
+          2
+        ],
+        "mean": [
+          2
+        ],
+        "postIncP": [
+          2
+        ],
+        "priorIncP": [
+          2
+        ],
+        "sd": [
+          2
+        ],
+        "upperCri": [
+          2
+        ]
+      },
+      "BFinc": "",
+      "coef": "(Intercept)",
+      "lowerCri": "",
+      "mean": "",
+      "postIncP": "",
+      "priorIncP": "",
+      "sd": "",
+      "upperCri": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Estimates include all retained draws, including zeros when a predictor was excluded."
+    },
+    {
+      "cols": [
+        "BFinc"
+      ],
+      "myOrder": 19,
+      "rows": [
+        "contcor1"
+      ],
+      "symbol": 0,
+      "text": "The prior inclusion probability is 1, so the predictor is included in every model and no inclusion Bayes factor is defined. Lower the expected number of predictors to obtain one."
+    },
+    {
+      "cols": [
+        "BFinc",
+        "lowerCri",
+        "mean",
+        "postIncP",
+        "priorIncP",
+        "sd",
+        "upperCri"
+      ],
+      "myOrder": 49,
+      "rows": [
+        "(Intercept)"
+      ],
+      "symbol": 1,
+      "text": "The intercept is absorbed into the level component (local level, local linear trend or semi-local linear trend), so its regression coefficient is zero in every draw. Inclusion probabilities, the inclusion Bayes factor and coefficient estimates do not apply; the intercept's contribution is part of the level."
+    }
+  ],
+  "name": "bstsMainContainer_bstsCoefficientSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coef",
+        "title": "Coefficients",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "priorIncP",
+        "title": "P(incl)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postIncP",
+        "title": "P(incl|data)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "BFinc",
+        "title": "BF<sub>inclusion<\/sub>",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCri",
+        "overTitle": "95% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCri",
+        "overTitle": "95% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model-Averaged Coefficient Estimates"
+}

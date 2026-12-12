@@ -1,0 +1,52 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "R2": 0.314607509367699,
+      "predSd": 1.0506851279384761,
+      "relGof": 0.5431079923872191,
+      "resSd": 0.8762436311143631
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "1 MCMC draws out of 10 are discarded as burn in."
+    }
+  ],
+  "name": "bstsMainContainer_bstsModelSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "resSd",
+        "title": "Residual SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "predSd",
+        "title": "Prediction SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "R2",
+        "title": "R²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "relGof",
+        "title": "Harvey's goodness of fit",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model Summary"
+}
