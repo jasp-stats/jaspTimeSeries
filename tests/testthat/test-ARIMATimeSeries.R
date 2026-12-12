@@ -72,11 +72,13 @@ results <- jaspTools::runAnalysis("ARIMATimeSeries", webpageVisitsFile, options)
 
 test_that("Coefficients table results match", {
   table <- results[["results"]][["coefTable"]]
-  # With forecast 9.0.2 the seasonal fit with drift shows small numerical
-  # differences across Windows and Ubuntu. Keep p-value comparisons relative.
+  # Windows and Ubuntu differ slightly for this seasonal fit. On OpenBLAS
+  # 0.3.32 the AR(2) interval bounds differ by up to 1.5e-7 and its p-value
+  # differs by 6.42e-6 relative. Keep p-value comparisons relative.
   jaspTools::expect_snapshot_table(table, "coefficients-2", columns = list(
     estimate = list(rtol = 1e-7), SE = list(rtol = 3e-6), t = list(rtol = 3e-6),
-    p = list(rtol = 1.2e-6, atol = 0), lower = list(rtol = 1.5e-6), upper = list(rtol = 4e-7)
+    p = list(rtol = 7e-6, atol = 0),
+    lower = list(rtol = 1.5e-6, atol = 1.6e-7), upper = list(rtol = 4e-7, atol = 1.6e-7)
   ))
 })
 
