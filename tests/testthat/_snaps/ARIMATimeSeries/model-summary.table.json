@@ -1,0 +1,59 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "aic": 3278.2852821759525,
+      "aicc": 3278.597549833945,
+      "bic": 3300.0076873702556,
+      "ll": -1633.1426410879762,
+      "sigma": 8187.159216111804
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Seasonal period: 7 (dominant period)."
+    }
+  ],
+  "name": "modelTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "sigma",
+        "title": "σ²",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ll",
+        "title": "Log-Likelihood",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "aicc",
+        "title": "AICc",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "aic",
+        "title": "AIC",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "bic",
+        "title": "BIC",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model Summary"
+}

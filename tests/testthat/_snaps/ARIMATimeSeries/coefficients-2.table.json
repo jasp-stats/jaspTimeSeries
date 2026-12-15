@@ -1,0 +1,115 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "SE": 3.3900588178486353,
+      "coefficients": "Drift",
+      "estimate": 7.689637950294091,
+      "lower": 1.0154382484224227,
+      "p": 0.02409851491620385,
+      "t": 2.2682904231065852,
+      "upper": 14.36383765216576
+    },
+    {
+      ".isNewGroup": true,
+      "SE": 0.06273392789101803,
+      "coefficients": "AR(1)",
+      "estimate": 0.5337672459840233,
+      "lower": 0.4102594293576493,
+      "p": 1.3322676295501878e-15,
+      "t": 8.508430189662104,
+      "upper": 0.6572750626103971
+    },
+    {
+      ".isNewGroup": false,
+      "SE": 0.06354073096837443,
+      "coefficients": "AR(2)",
+      "estimate": 0.1379797615720918,
+      "lower": 0.012883546293160436,
+      "p": 0.030759692134244787,
+      "t": 2.17151674948101,
+      "upper": 0.26307597685102313
+    },
+    {
+      ".isNewGroup": true,
+      "SE": 0.009002251864250438,
+      "coefficients": "MA(1)",
+      "estimate": -0.9999991011431942,
+      "lower": -1.0177223413395644,
+      "p": 0,
+      "t": -111.08321742411702,
+      "upper": -0.9822758609468241
+    },
+    {
+      ".isNewGroup": true,
+      "SE": 0.029059094002809926,
+      "coefficients": "seasonal AR(1)",
+      "estimate": 0.9019183335379113,
+      "lower": 0.844708058745896,
+      "p": 0,
+      "t": 31.037386556191272,
+      "upper": 0.9591286083299265
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "An ARIMA(2, 1, 1)(1, 0, 0)[7] model was fitted."
+    }
+  ],
+  "name": "coefTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficients",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SE",
+        "title": "Standard Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "t",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Coefficients"
+}

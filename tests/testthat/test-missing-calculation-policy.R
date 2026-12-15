@@ -131,8 +131,9 @@ test_that("Stationarity ACF and PACF apply independent policies and note depende
       plot <- result[[paste0(type, "Plot")]]
       note <- result[[paste0(type, "MissingNote")]]
       expect_null(plot$error)
-      expect_s3_class(plot$plotObject, "ggplot")
-      layer <- Filter(function(layer) inherits(layer$geom, "GeomLinerange"), plot$plotObject$layers)[[1L]]
+      plotObject <- jaspGraphs::materializeJaspPlotRecipe(plot$plotObject)
+      expect_s3_class(plotObject, "ggplot")
+      layer <- Filter(function(layer) inherits(layer$geom, "GeomLinerange"), plotObject$layers)[[1L]]
       expected <- if (type == "acf") stats::acf(selected[[policy]], plot = FALSE, lag.max = 3L)$acf[-1L] else
         stats::pacf(selected[[policy]], plot = FALSE, lag.max = 3L)$acf
       expect_equal(layer$data$acf, as.numeric(expected), tolerance = 1e-10)
@@ -234,7 +235,8 @@ test_that("ARIMA residual policies affect diagnostic copies without changing the
     plots <- result$residContainer
     expect_null(plots$residualACFPlot$error)
     expect_null(plots$ljungPlot$error)
-    layer <- Filter(function(layer) inherits(layer$geom, "GeomLinerange"), plots$residualACFPlot$plotObject$layers)[[1L]]
+    plotObject <- jaspGraphs::materializeJaspPlotRecipe(plots$residualACFPlot$plotObject)
+    layer <- Filter(function(layer) inherits(layer$geom, "GeomLinerange"), plotObject$layers)[[1L]]
     expect_equal(layer$data$acf,
       as.numeric(stats::acf(selected[[acfPolicy]], plot = FALSE, lag.max = 3L)$acf)[-1L], tolerance = 1e-10)
     expected <- vapply(2:3, function(lag) stats::Box.test(selected[[ljungPolicy]], lag, type = "Ljung-Box", fitdf = 1L)$p.value, numeric(1L))

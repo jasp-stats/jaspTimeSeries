@@ -1,0 +1,23 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "bandwidth": 0.005011721086715502
+    }
+  ],
+  "footnotes": [],
+  "name": "bandWidthTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "bandwidth",
+        "title": "Bandwidth",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Spectral Density"
+}

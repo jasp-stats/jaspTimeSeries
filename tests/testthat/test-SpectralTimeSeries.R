@@ -7,13 +7,12 @@ options$taper <- 0.2
 options$pinkNoise <- TRUE
 options$kernelTerm <- list(list(kernelDimension = 2))
 set.seed(1)
-results <- jaspTools::runAnalysis("SpectralTimeSeries", testthat::test_path("JASP Webpage Visits.csv"), options)
+results <- jaspTools::runAnalysis("SpectralTimeSeries", testthat::test_path("fixtures", "JASP Webpage Visits.csv"), options)
 
 
 test_that("Spectral Density table results match", {
-  table <- results[["results"]][["bandWidthTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.0050117210867155))
+  table <- results[["results"]][["bandWidthTable"]]
+  jaspTools::expect_snapshot_table(table, "spectral-density")
 })
 
 test_that("Power Spectral Density Plot matches", {

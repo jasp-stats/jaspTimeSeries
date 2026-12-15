@@ -40,6 +40,15 @@ arimaPreparationFit <- function(run) {
   fits[[1L]]
 }
 
+expectArimaAutoFit <- function(fit, observations, options) {
+  expected <- forecast::auto.arima(observations, allowdrift = options$intercept,
+                                   allowmean = options$intercept, ic = options$modelSpecificationAutoIc,
+                                   seasonal = options$seasonal)
+  fields <- c("x", "xreg", "coef", "arma", "loglik", "sigma2", "residuals", "fitted")
+  expect_equal(fit[fields], expected[fields], tolerance = 1e-10)
+  expected
+}
+
 arimaPreparationCoefficients <- function(run) {
   # The public runner decodes result labels back to the supplied column names.
   run$result$results$coefTable$data
@@ -271,10 +280,12 @@ test_that("automatic ARIMA completes with leading missing responses and no resid
   data$y[1:2] <- NA_real_
   actual <- arimaPreparationRun(data, time = FALSE, modelSpecification = "auto")
   fit <- arimaPreparationFit(actual)
-  expect_equal(as.numeric(fit$x), data$y)
+  observations <- stats::ts(data$y)
+  expect_equal(jaspTimeSeries:::.tsArimaObservationSeries(fit), observations)
+  independent <- expectArimaAutoFit(fit, observations, actual$options)
   expect_length(stats::residuals(fit), 78L)
   expect_null(actual$result$results$residContainer$collection$residContainer_residualTimeSeriesPlot)
-  expected <- forecast::forecast(fit, h = 3L)
+  expected <- forecast::forecast(independent, h = 3L)
   forecasts <- arimaPreparationForecast(actual)
   expect_equal(forecasts$y, as.numeric(expected$mean), tolerance = 1e-10)
   expect_equal(forecasts$lower95, as.numeric(expected$lower[, "95%"]), tolerance = 1e-10)
@@ -299,9 +310,11 @@ test_that("automatic ARIMA aligns residual plots and saved rows after ordering a
     residualTimeSeriesDistribution = "histogram")
   fit <- arimaPreparationFit(actual)
   before <- serialize(fit, NULL)
-  expect_equal(as.numeric(fit$x), data$y[selected])
+  observations <- stats::ts(data$y[selected])
+  expect_equal(jaspTimeSeries:::.tsArimaObservationSeries(fit), observations)
+  independent <- expectArimaAutoFit(fit, observations, actual$options)
   expect_length(stats::residuals(fit), 40L)
-  aligned <- stats::ts.union(observed = fit$x, fitted = stats::fitted(fit))
+  aligned <- stats::ts.union(observed = observations, fitted = stats::fitted(independent))
   expectedResiduals <- as.numeric(aligned[, "observed"] - aligned[, "fitted"])
   expect_length(expectedResiduals, length(selected))
   expect_identical(which(is.na(expectedResiduals)), which(is.na(data$y[selected])))
@@ -346,7 +359,7 @@ test_that("automatic ARIMA aligns residual plots and saved rows after ordering a
   expect_equal(written, expectedColumn, tolerance = 1e-10)
   expect_true(all(is.na(written[setdiff(seq_along(written), expectedRows)])))
 
-  expectedForecast <- forecast::forecast(fit, h = 3L)
+  expectedForecast <- forecast::forecast(independent, h = 3L)
   forecasts <- arimaPreparationForecast(actual)
   expect_equal(forecasts$y, as.numeric(expectedForecast$mean), tolerance = 1e-10)
   expect_equal(forecasts$upper95, as.numeric(expectedForecast$upper[, "95%"]), tolerance = 1e-10)
