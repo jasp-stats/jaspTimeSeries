@@ -11,9 +11,8 @@ results <- jaspTools::runAnalysis("SpectralTimeSeries", "JASP Webpage Visits.csv
 
 
 test_that("Spectral Density table results match", {
-  table <- results[["results"]][["bandWidthTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.0050117210867155))
+  table <- results[["results"]][["bandWidthTable"]]
+  jaspTools::expect_snapshot_table(table, "spectral-density")
 })
 
 test_that("Power Spectral Density Plot matches", {
