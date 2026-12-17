@@ -1,12 +1,12 @@
-context("Example: JASP Webpage Visits")
+context("Other: JASP Webpage Visits")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in the module's examples/ folder.
+# The JASP file is stored in tests/testthat/jaspfiles/other/.
 
 test_that("StationarityTimeSeries results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "examples", "JASP Webpage Visits.jasp")
+  jaspFile <- jaspTools::examplePath("JASP Webpage Visits.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
