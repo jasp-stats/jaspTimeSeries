@@ -1159,7 +1159,7 @@
     },
     "jaspBase": {
       "Package": "jaspBase",
-      "Version": "0.20.4",
+      "Version": "0.20.9",
       "Source": "GitHub",
       "Requirements": [
         "cli",
@@ -1186,7 +1186,7 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspBase",
-      "RemoteSha": "74daf64143f4f22d4f0e1b0a8163e6a892873fc8"
+      "RemoteSha": "5892ee6c4add9f3094dc8d2f7f4f4f6d21efabd9"
     },
     "jaspDescriptives": {
       "Package": "jaspDescriptives",
@@ -1239,7 +1239,7 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspGraphs",
-      "RemoteSha": "288d2751131ee6ac17362bd89d2ed7d9c0c67c7c"
+      "RemoteSha": "dbfed0bee84337a700a10f2fb3277db4722715af"
     },
     "jaspTTests": {
       "Package": "jaspTTests",
@@ -1901,6 +1901,15 @@
         "methods",
         "Rdpack",
         "stats"
+      ]
+    },
+    "renv": {
+      "Package": "renv",
+      "Version": "1.3.1",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Requirements": [
+        "utils"
       ]
     },
     "reshape2": {
