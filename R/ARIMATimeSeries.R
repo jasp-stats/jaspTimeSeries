@@ -302,7 +302,7 @@ ARIMATimeSeriesInternal <- function(jaspResults, dataset, options) {
       }
 
       if (hasDrift) {
-        coefficients <- c(coefficients, "Drift")
+        coefficients <- c(coefficients, gettext("Drift"))
         group <- c(group, TRUE)
 
         # Drift should be on the second row if intercept, otherwise first row
