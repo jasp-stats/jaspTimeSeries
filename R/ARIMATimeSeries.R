@@ -552,8 +552,8 @@ ARIMATimeSeriesInternal <- function(jaspResults, dataset, options) {
       if (options[["forecastLength"]] > availableForecasts) {
         .quitAnalysis(
           gettextf(
-            "Not enough observations in the covariate%1$s. The maximum number of forecasts is %2$s.",
-            ifelse(ncol(covariates) == 1L, "", "s"), availableForecasts
+            "Not enough observations in the covariate data. The maximum number of forecasts is %s.",
+            availableForecasts
           )
         )
       }

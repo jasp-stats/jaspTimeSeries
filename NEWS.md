@@ -28,6 +28,8 @@
 * Updated module metadata to use the project website and a consistent package title.
 
 ## Fixed
+* Made the insufficient-future-covariate warning a complete translatable sentence instead of constructing its plural with an English suffix.
+* Made the spectral plot's logarithmic frequency and power axis labels translatable.
 * Changing only the fixed factors or the MCMC timeout in Bayesian state space models now refits the model, instead of possibly keeping the previous results.
 * Stationarity tests now note when detrending invalidates their p-values. Each difference applied after detrending lowers the removed trend's degree by one. When the removed trend still has degree 2 or higher, all p-values are flagged, because the tests' reference distributions assume at most a linear trend. When it is linear, the KPSS Level p-value is flagged: that test assumes only the mean was removed, so its p-value is too large and it almost never rejects (this was already the case before); the KPSS Trend test applies instead.
 * In Stationarity and Spectral analysis, the Time index and Date filters are now disabled while no Time variable is assigned, as in ARIMA; previously a broken condition left them always enabled, and choosing one gave an error.
