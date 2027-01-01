@@ -765,3 +765,49 @@ test_that("ARIMA defaults omit missing residuals only for diagnostics and report
   expect_equal(match("residContainer_residualLjungBoxMissingNote", order), match("residContainer_ljungPlot", order) + 1L)
   expect_identical(serialize(input, NULL), before)
 })
+
+# Localization contract: real production functions with plain R output collectors.
+test_that("ARIMA drift coefficient labels reach the translator", {
+  fit <- forecast::Arima(c(3, 4, 2, 5, 6, 4, 7, 5, 8, 9),
+                        order = c(0, 1, 0), include.drift = TRUE)
+  table <- new.env(parent = emptyenv())
+  table$rows <- NULL
+  table$dependOn <- function(...) invisible(NULL)
+  table$addColumnInfo <- function(...) invisible(NULL)
+  table$addFootnote <- function(...) invisible(NULL)
+  table$addRows <- function(rows, ...) table$rows <- rbind(table$rows, rows)
+  builder <- getFromNamespace(".tsCreateTableCoefficients", "jaspTimeSeries")
+  scope <- new.env(parent = environment(builder))
+  scope$createJaspTable <- function(...) table
+  scope$gettext <- function(message, ...) if (message == "Drift") "i18n drift" else message
+  environment(builder) <- scope
+  builder(new.env(parent = emptyenv()), fit, NULL,
+          list(intercept = TRUE, covariates = character()), TRUE, 1L, character())
+  expect_identical(table$rows$coefficients, "i18n drift")
+  expect_equal(table$rows$estimate, unname(fit$coef))
+  expect_equal(table$rows$SE, unname(sqrt(diag(fit$var.coef))))
+})
+
+test_that("ARIMA forecast limits use a whole covariate-data translation", {
+  forecast <- getFromNamespace(".tsForecasts", "jaspTimeSeries")
+  scope <- new.env(parent = environment(forecast))
+  scope$.quitAnalysis <- function(message) stop(message, call. = FALSE)
+  scope$gettextf <- function(format, ...) {
+    if (format == "Not enough observations in the covariate data. The maximum number of forecasts is %s.")
+      format <- "i18n forecast maximum %s"
+    sprintf(format, ...)
+  }
+  environment(forecast) <- scope
+  for (columns in 1:2) for (available in 1:2) {
+    raw <- data.frame(y = seq_len(10L + available), t = seq_len(10L + available))
+    for (column in seq_len(columns)) raw[[paste0("xreg", column)]] <- raw$t + column
+    options <- list(time = "", covariates = paste0("x", seq_len(columns)),
+                    forecastLength = available + 1L)
+    actual <- tryCatch({
+      forecast(NULL, raw[seq_len(10L), , drop = FALSE], raw, options,
+               new.env(parent = emptyenv()), TRUE)
+      NULL
+    }, error = function(error) conditionMessage(error))
+    expect_identical(actual, paste("i18n forecast maximum", available))
+  }
+})

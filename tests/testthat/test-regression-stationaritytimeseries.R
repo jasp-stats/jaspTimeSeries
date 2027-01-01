@@ -266,3 +266,33 @@ test_that("Stationarity plots use higher-order differences with Time and missing
     expect_true(!is.null(actual$result$results$timeSortingNote))
   }
 })
+
+# Whole messages keep the test names and their mathematical symbols together.
+test_that("Stationarity placeholders translate complete test names", {
+  translations <- c(
+    "Augmented Dickey-Fuller %s" = "i18n ADF %s",
+    "Phillips-Perron regression coefficient %s" = "i18n PP regression %s",
+    "Phillips-Perron studentized %s" = "i18n PP studentized %s",
+    "Kwiatkowski-Phillips-Schmidt-Shin Level %s" = "i18n KPSS level %s",
+    "Kwiatkowski-Phillips-Schmidt-Shin Trend %s" = "i18n KPSS trend %s"
+  )
+  table <- new.env(parent = emptyenv())
+  table$rows <- NULL
+  table$dependOn <- function(...) invisible(NULL)
+  table$addColumnInfo <- function(...) invisible(NULL)
+  table$addRows <- function(rows, ...) table$rows <- rbind(table$rows, rows)
+  builder <- getFromNamespace(".tsCreateTableStationarityTests", "jaspTimeSeries")
+  scope <- new.env(parent = environment(builder))
+  scope$createJaspTable <- function(...) table
+  scope$gettextf <- function(format, ...) {
+    if (format %in% names(translations)) format <- translations[[format]]
+    sprintf(format, ...)
+  }
+  environment(builder) <- scope
+  options <- list(adfTest = TRUE, ppTestRegressionCoefficient = TRUE,
+                  ppTestStudentized = TRUE, kpssLevel = TRUE, kpssTrend = TRUE)
+  builder(new.env(parent = emptyenv()), NULL, options, FALSE, 1L, character())
+  expect_identical(table$rows$test, c("i18n ADF t", "i18n PP regression \u03c1",
+    "i18n PP studentized \u03c4", "i18n KPSS level \u03b7", "i18n KPSS trend \u03b7"))
+  expect_identical(row.names(table$rows), paste0("row", 1:5))
+})

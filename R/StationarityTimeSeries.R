@@ -210,9 +210,11 @@ StationarityTimeSeriesInternal <- function(jaspResults, dataset, options) {
   jaspResults[["stationaryTable"]] <- stationaryTable
 
   test <- c(
-    "Augmented Dickey-Fuller t",
-    paste("Phillips-Perron", c("regression coefficient \u03C1", "studentized \u03C4")),
-    paste("Kwiatkowski-Phillips-Schmidt-Shin", c(gettext("Level"), gettext("Trend")), "\u03B7")
+    gettextf("Augmented Dickey-Fuller %s", "t"),
+    gettextf("Phillips-Perron regression coefficient %s", "\u03C1"),
+    gettextf("Phillips-Perron studentized %s", "\u03C4"),
+    gettextf("Kwiatkowski-Phillips-Schmidt-Shin Level %s", "\u03B7"),
+    gettextf("Kwiatkowski-Phillips-Schmidt-Shin Trend %s", "\u03B7")
   )
 
   null <- c(

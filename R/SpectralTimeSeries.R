@@ -112,8 +112,8 @@ SpectralTimeSeriesInternal <- function(jaspResults, dataset, options) {
 
   dat <- as.data.frame(apply(dat, 2, log))
 
-  xName <- "log(Frequency)"
-  yName <- "log(Power)"
+  xName <- gettext("log(Frequency)")
+  yName <- gettext("log(Power)")
 
   xBreaks <- jaspGraphs::getPrettyAxisBreaks(dat$x)
   yRange <- dat$y
