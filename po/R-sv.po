@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspTimeSeries 0.96.3.2\n"
 "POT-Creation-Date: 2027-01-02 03:22\n"
-"PO-Revision-Date: 2027-01-02 11:21+0000\n"
+"PO-Revision-Date: 2027-01-02 11:28+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
@@ -361,10 +361,10 @@ msgid "Unknown value provided for modelType, possible values: `alternative`, `nu
 msgstr "Okänt värde för modelType. Möjliga värden: `alternative`, `null`"
 
 msgid "Residual SD"
-msgstr "Residualernas standardavvikelse"
+msgstr "Residualstandardavvikelse"
 
 msgid "Prediction SD"
-msgstr "Prediktionens standardavvikelse"
+msgstr "Standardavvikelse för prediktion"
 
 msgid "R%s"
 msgstr "R%s"
@@ -374,16 +374,16 @@ msgstr "Harveys anpassningsmått"
 
 msgid "Only %1$s draws were sampled out of the desired %2$s. Additionally, %3$s MCMC draws out of %1$s are discarded as burn in."
 msgstr ""
-"Antal genomförda dragningar: %1$s av önskade %2$s. Dessutom kasseras %3$s av "
-"%1$s som burn-in."
+"Antal genomförda MCMC-iterationer: %1$s av önskade %2$s. Antal som kasseras "
+"som inbränning: %3$s av totalt %1$s."
 
 msgid "%1$d MCMC draws out of %2$d are discarded as burn in."
-msgstr "MCMC-dragningar: %1$d av totalt %2$d kasseras som burn-in."
+msgstr "Antal MCMC-iterationer som kasseras som inbränning: %1$d av %2$d."
 
 msgid "The local level component has been selected (by default). If you wish to adjust the model, you can do so under 'Model Components'."
 msgstr ""
-"Komponenten för lokal nivå är vald som standard. Du kan ändra modellen under "
-"Modellkomponenter."
+"Komponenten för lokal nivå är vald (som standard). Du kan justera modellen "
+"under ”Modellkomponenter”."
 
 msgid "Harvey's goodness of fit is unavailable when the dependent variable contains missing observations."
 msgstr ""
@@ -397,16 +397,16 @@ msgid "Model-Averaged Coefficient Estimates"
 msgstr "Modellmedelvärdesbildade koefficientskattningar"
 
 msgid "%s%% Credible Interval"
-msgstr "%s %% trovärdighetsintervall"
+msgstr "%s %% kredibilitetsintervall"
 
 msgid "P(incl)"
-msgstr "P(inkl)"
+msgstr "P(inklusion)"
 
 msgid "P(incl|data)"
-msgstr "P(inkl|data)"
+msgstr "P(inklusion|data)"
 
 msgid "BF<sub>inclusion</sub>"
-msgstr "BF<sub>inkludering</sub>"
+msgstr "Posteriorodds<sub>inklusion</sub>"
 
 msgid "Mean"
 msgstr "Medelvärde"
@@ -540,7 +540,7 @@ msgid "Observed and predicted values"
 msgstr "Observerade och predicerade värden"
 
 msgid "Control Plots"
-msgstr "Kontrolldiagram"
+msgstr "Styrdiagram"
 
 msgid "Control period end must be a whole number of at least 2 and cannot exceed the number of time points (%1$d)."
 msgstr ""
@@ -548,7 +548,7 @@ msgstr ""
 "överstiga antalet tidpunkter (%1$d)."
 
 msgid "Threshold Plot"
-msgstr "Tröskeldiagram"
+msgstr "Gränsvärdesdiagram"
 
 msgid "Probability Plot"
 msgstr "Sannolikhetsdiagram"
@@ -578,7 +578,7 @@ msgid "Residual"
 msgstr "Residual"
 
 msgid "Forecast Error Plot"
-msgstr "Diagram över prognosfel"
+msgstr "Prognosfelsdiagram"
 
 msgid "Forecast error"
 msgstr "Prognosfel"
