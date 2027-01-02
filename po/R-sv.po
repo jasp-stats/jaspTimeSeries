@@ -1,0 +1,730 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspTimeSeries 0.96.3.6\n"
+"POT-Creation-Date: 2026-12-26 03:22\n"
+"PO-Revision-Date: 2026-12-31 10:55+0000\n"
+"Last-Translator: Daniel Nylander\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jasptimeseries-r/sv/>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Observed Time Series Plot"
+msgstr "Diagram över observerad tidsserie"
+
+msgid "The ARIMA model could not be fit."
+msgstr "ARIMA-modellen kunde inte anpassas."
+
+msgid ""
+"No dominant seasonal period was found in the data, so a nonseasonal model "
+"was fitted."
+msgstr ""
+"Ingen dominerande säsongsperiod hittades i data. En modell utan "
+"säsongskomponenter anpassades därför."
+
+msgid "Seasonal period: %i (dominant period)."
+msgstr "Säsongsperiod: %i (dominerande period)."
+
+msgid ""
+"The seasonal period must be at least 2 when a seasonal order (P, D or Q) is "
+"larger than 0. With a period of 1, the seasonal terms repeat the nonseasonal"
+" lag-1 terms and cannot be estimated or reported separately. Set the period "
+"to the number of observations per cycle (e.g., 12 for monthly data with a "
+"yearly cycle), set the seasonal orders to 0, or disable seasonal components."
+msgstr ""
+"Säsongsperioden måste vara minst 2 när någon säsongsordning (P, D eller Q) "
+"är större än 0. Vid perioden 1 upprepar säsongstermerna de icke-"
+"säsongsbundna termerna vid tidsförskjutning 1 och kan inte skattas eller "
+"redovisas separat. Ange antalet observationer per cykel som period "
+"(exempelvis 12 för månadsdata med en årscykel), sätt säsongsordningarna till"
+" 0 eller inaktivera säsongskomponenter."
+
+msgid ""
+"A seasonal period of 1 has no seasonal pattern, so a nonseasonal model was "
+"fitted."
+msgstr ""
+"En säsongsperiod på 1 saknar säsongsmönster. En modell utan "
+"säsongskomponenter anpassades därför."
+
+msgid "Model Summary"
+msgstr "Modellsammanfattning"
+
+msgid "Log-Likelihood"
+msgstr "Log-likelihood"
+
+msgid "AICc"
+msgstr "AICc"
+
+msgid "AIC"
+msgstr "AIC"
+
+msgid "BIC"
+msgstr "BIC"
+
+msgid "Coefficients"
+msgstr "Koefficienter"
+
+msgid "Estimate"
+msgstr "Skattning"
+
+msgid "Standard Error"
+msgstr "Standardfel"
+
+msgid "t"
+msgstr "t"
+
+msgid "p"
+msgstr "p"
+
+msgid "%s%% CI"
+msgstr "%s %% KI"
+
+msgid "Lower"
+msgstr "Undre"
+
+msgid "Upper"
+msgstr "Övre"
+
+msgid "An ARIMA(%1$s, %2$s, %3$s)(%4$s, %5$s, %6$s)[%7$s] model was fitted."
+msgstr "En ARIMA(%1$s, %2$s, %3$s)(%4$s, %5$s, %6$s)[%7$s]-modell anpassades."
+
+msgid "An ARIMA(%1$s, %2$s, %3$s) model was fitted."
+msgstr "En ARIMA(%1$s, %2$s, %3$s)-modell anpassades."
+
+msgid ""
+"The selected model has no coefficients to report. Only the residual variance"
+" is estimated; it is shown in the model summary."
+msgstr ""
+"Den valda modellen har inga koefficienter att redovisa. Endast "
+"residualvariansen skattas och visas i modellsammanfattningen."
+
+msgid "Intercept"
+msgstr "Intercept"
+
+msgid "AR(%1$i)"
+msgstr "AR(%1$i)"
+
+msgid "MA(%1$i)"
+msgstr "MA(%1$i)"
+
+msgid "seasonal AR(%1$i)"
+msgstr "säsongs-AR(%1$i)"
+
+msgid "seasonal MA(%1$i)"
+msgstr "säsongs-MA(%1$i)"
+
+msgid "Residual Diagnostics Plots"
+msgstr "Diagram för residualdiagnostik"
+
+msgid "Time Series Plot"
+msgstr "Tidsseriediagram"
+
+msgid "Residuals"
+msgstr "Residualer"
+
+msgid ""
+"Missing residuals appear as gaps in the time-series plot and are excluded "
+"from the distribution."
+msgstr ""
+"Saknade residualer visas som luckor i tidsseriediagrammet och utesluts från "
+"fördelningen."
+
+msgid "Autocorrelation Function Plot"
+msgstr "Diagram över autokorrelationsfunktion"
+
+msgid "Q-Q Plot"
+msgstr "Q-Q-diagram"
+
+msgid "Ljung-Box Plot"
+msgstr "Ljung–Box-diagram"
+
+msgid ""
+"The maximum lag must be positive and smaller than the number of selected "
+"observations (%s)."
+msgstr ""
+"Den största tidsförskjutningen måste vara positiv och mindre än antalet "
+"valda observationer (%s)."
+
+msgid ""
+"The Ljung-Box test needs a maximum lag larger than the number of estimated "
+"AR and MA coefficients (%1$i)."
+msgstr ""
+"Ljung–Box-testet kräver en största tidsförskjutning som är större än antalet"
+" skattade AR- och MA-koefficienter (%1$i)."
+
+msgid "The Ljung-Box test failed for the selected observations."
+msgstr "Ljung–Box-testet misslyckades för de valda observationerna."
+
+msgid "Lag"
+msgstr "Tidsförskjutning"
+
+msgid "p-value"
+msgstr "p-värde"
+
+msgid ""
+"When 'Covariates' are used in the model, predictions cannot be carried out "
+"unless the covariates are also observed for the predicted period."
+msgstr ""
+"När kovariater används i modellen kan prediktioner endast göras om "
+"kovariaterna också har observerats för prognosperioden."
+
+msgid ""
+"Not enough observations in the covariate data. The maximum number of "
+"forecasts is %s."
+msgstr "För få observationer i kovariatdata. Högsta antalet prognoser är %s."
+
+msgid "Forecasting failed."
+msgstr "Prognosberäkningen misslyckades."
+
+msgid "Forecast Time Series Plot"
+msgstr "Tidsseriediagram med prognoser"
+
+msgid "Observation step"
+msgstr "Observationssteg"
+
+msgid "Forecasts"
+msgstr "Prognoser"
+
+msgid "Steps ahead"
+msgstr "Steg framåt"
+
+msgid "%s%% Prediction Interval"
+msgstr "%s %% prediktionsintervall"
+
+msgid "The spectral analysis failed."
+msgstr "Spektralanalysen misslyckades."
+
+msgid "Power Spectral Density Plot"
+msgstr "Diagram över effektspektraltäthet"
+
+msgid ""
+"The selected spectrum contains zero or invalid values and cannot be plotted "
+"on a logarithmic scale."
+msgstr ""
+"Det valda spektrumet innehåller nollor eller ogiltiga värden och kan inte "
+"visas på en logaritmisk skala."
+
+msgid "Spectral Density"
+msgstr "Spektraltäthet"
+
+msgid "Bandwidth"
+msgstr "Bandbredd"
+
+msgid "Data cannot be zero or negative for log transformation."
+msgstr ""
+"Data får inte innehålla nollor eller negativa värden vid logaritmisk "
+"transformering."
+
+msgid ""
+"The log transformation produced negative values, so the root transformation "
+"cannot be applied. Values between 0 and 1 have negative logarithms. Disable "
+"either Log or Root."
+msgstr ""
+"Den logaritmiska transformeringen gav negativa värden, så "
+"rottransformeringen kan inte tillämpas. Värden mellan 0 och 1 har negativa "
+"logaritmer. Inaktivera antingen Log eller Rot."
+
+msgid "Data cannot be negative for root transformation."
+msgstr "Data får inte innehålla negativa värden vid rottransformering."
+
+msgid "Detrend using linear regression"
+msgstr "Avtrenda med linjär regression"
+
+msgid "Degree"
+msgstr "Grad"
+
+msgid "A polynomial regression with a degree of %s was fitted."
+msgstr "En polynomregression av grad %s anpassades."
+
+msgid "Stationarity Tests"
+msgstr "Stationaritetstest"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "Statistic"
+msgstr "Teststatistika"
+
+msgid "Truncation lag parameter"
+msgstr "Trunkeringsparameter för tidsförskjutning"
+
+msgid "H₀"
+msgstr "H₀"
+
+msgid "Non-stationary"
+msgstr "Icke-stationär"
+
+msgid "Level stationary"
+msgstr "Nivåstationär"
+
+msgid "Trend stationary"
+msgstr "Trendstationär"
+
+msgid "The ADF test failed."
+msgstr "ADF-testet misslyckades."
+
+msgid "The PP regression coefficient test failed."
+msgstr "PP-testet av regressionskoefficienten misslyckades."
+
+msgid "The PP studentized test failed."
+msgstr "Det studentiserade PP-testet misslyckades."
+
+msgid "The KPSS test for level stationarity failed."
+msgstr "KPSS-testet av nivåstationaritet misslyckades."
+
+msgid "The KPSS test for trend stationarity failed."
+msgstr "KPSS-testet av trendstationaritet misslyckades."
+
+msgid "The p-value is actually less than p-value shown (see Help file)."
+msgstr "p-värdet är egentligen lägre än det visade värdet (se hjälpfilen)."
+
+msgid "The p-value is actually greater than p-value shown (see Help file)."
+msgstr "p-värdet är egentligen högre än det visade värdet (se hjälpfilen)."
+
+msgid ""
+"These p-values assume at most a linear trend. After removing a polynomial "
+"trend of degree %i they are not valid."
+msgstr ""
+"Dessa p-värden förutsätter som mest en linjär trend. Efter borttagning av en"
+" polynomtrend av grad %i är de inte giltiga."
+
+msgid ""
+"These p-values assume at most a linear trend. After removing a polynomial "
+"trend of degree %1$i, which still has degree %2$i after differencing, they "
+"are not valid."
+msgstr ""
+"Dessa p-värden förutsätter som mest en linjär trend. Efter borttagning av en"
+" polynomtrend av grad %1$i, som fortfarande har grad %2$i efter "
+"differensbildning, är de inte giltiga."
+
+msgid ""
+"The KPSS Level p-value assumes that only the mean was removed. The removed "
+"polynomial trend still contains a linear trend fitted to the data (after any"
+" differencing), so this p-value is too large and the test almost never "
+"rejects. Use the KPSS Trend test instead."
+msgstr ""
+"p-värdet för KPSS Nivå förutsätter att endast medelvärdet har tagits bort. "
+"Den borttagna polynomtrenden innehåller fortfarande en linjär trend som "
+"anpassats till data (efter eventuell differensbildning). Därför är p-värdet "
+"för stort och testet förkastar nästan aldrig nollhypotesen. Använd i stället"
+" KPSS Trend."
+
+msgid "Autocorrelation Function"
+msgstr "Autokorrelationsfunktion"
+
+msgid "Partial Autocorrelation Function"
+msgstr "Partiell autokorrelationsfunktion"
+
+msgid ""
+"The following covariates contain missing values: %1$s. Resolve the missing "
+"values before fitting the model."
+msgstr ""
+"Följande kovariater innehåller saknade värden: %1$s. Åtgärda de saknade "
+"värdena före modellanpassningen."
+
+msgid ""
+"The following covariates contain values that cannot be interpreted as "
+"numbers: %1$s. Covariates must be numeric. For categorical predictors, use "
+"Fixed Factors."
+msgstr ""
+"Följande kovariater innehåller värden som inte kan tolkas som tal: %1$s. "
+"Kovariater måste vara numeriska. Använd Fasta faktorer för kategoriska "
+"prediktorer."
+
+msgid "Desired MCMC draws must be a positive whole number."
+msgstr "Önskat antal MCMC-dragningar måste vara ett positivt heltal."
+
+msgid ""
+"At least two observed values of the dependent variable are required to "
+"initialize a local level or semilocal trend component."
+msgstr ""
+"Minst två observerade värden för den beroende variabeln krävs för att "
+"initiera en komponent för lokal nivå eller semilokal trend."
+
+msgid ""
+"Model estimation failed because of a numerical problem during sampling. Check the dependent variable for extreme values and consider rescaling it to more moderate units. If the autoregressive component is enabled, temporarily disabling it can help identify the source of the problem.\n"
+"\n"
+"Technical details:\n"
+"%1$s"
+msgstr ""
+"Modellskattningen misslyckades på grund av ett numeriskt problem under samplingen. Kontrollera om den beroende variabeln har extremvärden och överväg att skala om den till mer måttliga enheter. Om den autoregressiva komponenten är aktiverad kan tillfällig inaktivering hjälpa till att identifiera problemets källa.\n"
+"\n"
+"Tekniska detaljer:\n"
+"%1$s"
+
+msgid ""
+"Model estimation failed.\n"
+"\n"
+"%1$s"
+msgstr ""
+"Modellskattningen misslyckades.\n"
+"\n"
+"%1$s"
+
+msgid "The expected number of predictors must be larger than 0."
+msgstr "Det förväntade antalet prediktorer måste vara större än 0."
+
+msgid ""
+"The following terms added to the null model are not part of the model: %s."
+msgstr ""
+"Följande termer som lagts till i nollmodellen ingår inte i modellen: %s."
+
+msgid "No completed MCMC draws are available for burn-in selection."
+msgstr "Inga slutförda MCMC-dragningar är tillgängliga för val av burn-in."
+
+msgid ""
+"The automatic burn-in proportion must be greater than 0 and at most 1. To "
+"discard no draws, select manual burn-in and enter 0."
+msgstr ""
+"Andelen för automatisk burn-in måste vara större än 0 och högst 1. Välj "
+"manuell burn-in och ange 0 om inga dragningar ska kasseras."
+
+msgid ""
+"Automatic burn-in needs a larger tail proportion or more completed MCMC "
+"draws. Alternatively, select manual burn-in."
+msgstr ""
+"Automatisk burn-in kräver en större andel av de avslutande dragningarna "
+"eller fler slutförda MCMC-dragningar. Alternativt kan du välja manuell burn-"
+"in."
+
+msgid "Select automatic or manual burn-in."
+msgstr "Välj automatisk eller manuell burn-in."
+
+msgid ""
+"Burn-in must be a whole number between 0 and %1$d, leaving at least one of "
+"the %2$d completed MCMC draws."
+msgstr ""
+"Antalet burn-in-dragningar måste vara ett heltal mellan 0 och %1$d, så att "
+"minst en av totalt %2$d slutförda MCMC-dragningar återstår."
+
+msgid ""
+"Unknown value provided for modelType, possible values: `alternative`, `null`"
+msgstr "Okänt värde för modelType. Möjliga värden: `alternative`, `null`"
+
+msgid "Residual SD"
+msgstr "Residualernas standardavvikelse"
+
+msgid "Prediction SD"
+msgstr "Prediktionens standardavvikelse"
+
+msgid "R%s"
+msgstr "R%s"
+
+msgid "Harvey's goodness of fit"
+msgstr "Harveys anpassningsmått"
+
+msgid ""
+"Only %1$s draws were sampled out of the desired %2$s. Additionally, %3$s "
+"MCMC draws out of %1$s are discarded as burn in."
+msgstr ""
+"Antal genomförda dragningar: %1$s av önskade %2$s. Dessutom kasseras %3$s av"
+" %1$s som burn-in."
+
+msgid "%1$d MCMC draws out of %2$d are discarded as burn in."
+msgstr "MCMC-dragningar: %1$d av totalt %2$d kasseras som burn-in."
+
+msgid ""
+"The local level component has been selected (by default). If you wish to "
+"adjust the model, you can do so under 'Model Components'."
+msgstr ""
+"Komponenten för lokal nivå är vald som standard. Du kan ändra modellen under"
+" Modellkomponenter."
+
+msgid ""
+"Harvey's goodness of fit is unavailable when the dependent variable contains"
+" missing observations."
+msgstr ""
+"Harveys anpassningsmått är inte tillgängligt när den beroende variabeln "
+"innehåller saknade observationer."
+
+msgid "Harvey's goodness of fit could not be computed."
+msgstr "Harveys anpassningsmått kunde inte beräknas."
+
+msgid "Model-Averaged Coefficient Estimates"
+msgstr "Modellmedelvärdesbildade koefficientskattningar"
+
+msgid "%s%% Credible Interval"
+msgstr "%s %% trovärdighetsintervall"
+
+msgid "P(incl)"
+msgstr "P(inkl)"
+
+msgid "P(incl|data)"
+msgstr "P(inkl|data)"
+
+msgid "BF<sub>inclusion</sub>"
+msgstr "BF<sub>inkludering</sub>"
+
+msgid "Mean"
+msgstr "Medelvärde"
+
+msgid "SD"
+msgstr "Standardavvikelse"
+
+msgid ""
+"Estimates include all retained draws, including zeros when a predictor was "
+"excluded."
+msgstr ""
+"Skattningarna omfattar alla kvarvarande dragningar, inklusive nollor när en "
+"prediktor uteslöts."
+
+msgid ""
+"With dynamic regression, every predictor also has a time-varying effect. "
+"Inclusion probabilities and Bayes factors concern only the constant (static)"
+" coefficient: whether a predictor has a constant effect in addition to its "
+"time-varying effect."
+msgstr ""
+"Vid dynamisk regression har varje prediktor också en tidsvarierande effekt. "
+"Inkluderingssannolikheter och Bayesfaktorer gäller endast den konstanta "
+"(statiska) koefficienten: om en prediktor har en konstant effekt utöver sin "
+"tidsvarierande effekt."
+
+msgid ""
+"The intercept is absorbed into the level component (local level, local "
+"linear trend or semi-local linear trend), so its regression coefficient is "
+"zero in every draw. Inclusion probabilities, the inclusion Bayes factor and "
+"coefficient estimates do not apply; the intercept's contribution is part of "
+"the level."
+msgstr ""
+"Interceptet ingår i nivåkomponenten (lokal nivå, lokal linjär trend eller "
+"semilokal linjär trend), så dess regressionskoefficient är noll i varje "
+"dragning. Inkluderingssannolikheter, Bayesfaktorn för inkludering och "
+"koefficientskattningar är inte tillämpliga. Interceptets bidrag är en del av"
+" nivån."
+
+msgid ""
+"Without a level component (local level, local linear trend or semi-local "
+"linear trend), the intercept is part of the null model, as in Bayesian "
+"linear regression: it is included in every model (prior inclusion "
+"probability 1) and has no inclusion Bayes factor. The inclusion Bayes "
+"factors of the predictors compare models that all include it."
+msgstr ""
+"Utan nivåkomponent (lokal nivå, lokal linjär trend eller semilokal linjär "
+"trend) ingår interceptet i nollmodellen, som vid bayesiansk linjär "
+"regression. Det ingår i varje modell (inkluderingssannolikhet 1 i priorn) "
+"och har ingen Bayesfaktor för inkludering. Prediktorernas Bayesfaktorer för "
+"inkludering jämför modeller som alla innehåller interceptet."
+
+msgid ""
+"The prior inclusion probability is 0 because this column is zero in every "
+"observation (e.g., an empty combination of factor levels), so the predictor "
+"is excluded from every model and no inclusion Bayes factor is defined."
+msgstr ""
+"Inkluderingssannolikheten i priorn är 0 eftersom denna kolumn är noll för "
+"varje observation (exempelvis en tom kombination av faktornivåer). "
+"Prediktorn utesluts därför från varje modell och ingen Bayesfaktor för "
+"inkludering är definierad."
+
+msgid ""
+"This predictor is added to the null model, so it is included in every model "
+"(prior inclusion probability 1) and has no inclusion Bayes factor. The "
+"inclusion Bayes factors of the other predictors compare models with and "
+"without them, all including this predictor."
+msgstr ""
+"Denna prediktor har lagts till i nollmodellen, så den ingår i varje modell "
+"(inkluderingssannolikhet 1 i priorn) och har ingen Bayesfaktor för "
+"inkludering. Övriga prediktorers Bayesfaktorer för inkludering jämför "
+"modeller med och utan dessa prediktorer, där denna prediktor alltid ingår."
+
+msgid ""
+"The prior inclusion probability is 1, so the predictor is included in every "
+"model and no inclusion Bayes factor is defined. Lower the expected number of"
+" predictors to obtain one."
+msgstr ""
+"Inkluderingssannolikheten i priorn är 1, så prediktorn ingår i varje modell "
+"och ingen Bayesfaktor för inkludering är definierad. Minska det förväntade "
+"antalet prediktorer för att kunna få en sådan Bayesfaktor."
+
+msgid ""
+"All %1$i retained draws included this predictor, so its posterior inclusion "
+"probability is estimated as 1 and the inclusion Bayes factor cannot be "
+"estimated. More MCMC draws may help."
+msgstr ""
+"Prediktorn ingick i samtliga kvarvarande dragningar (%1$i). Dess posteriora "
+"inkluderingssannolikhet skattas därför till 1 och Bayesfaktorn för "
+"inkludering kan inte skattas. Fler MCMC-dragningar kan hjälpa."
+
+msgid ""
+"None of the %1$i retained draws included this predictor, so its posterior "
+"inclusion probability is estimated as 0 and the inclusion Bayes factor "
+"cannot be estimated. More MCMC draws may help."
+msgstr ""
+"Prediktorn ingick inte i någon av de kvarvarande dragningarna (%1$i). Dess "
+"posteriora inkluderingssannolikhet skattas därför till 0 och Bayesfaktorn "
+"för inkludering kan inte skattas. Fler MCMC-dragningar kan hjälpa."
+
+msgid "Coefficient Estimates Conditional on Inclusion"
+msgstr "Koefficientskattningar betingade på inkludering"
+
+msgid "Included draws"
+msgstr "Dragningar med inkludering"
+
+msgid ""
+"Estimates use only retained draws in which the predictor was included (its "
+"coefficient was nonzero). These intervals describe coefficient uncertainty "
+"conditional on inclusion; they do not measure evidence for inclusion."
+msgstr ""
+"Skattningarna använder endast kvarvarande dragningar där prediktorn ingick "
+"(dess koefficient var skild från noll). Intervallen beskriver koefficientens"
+" osäkerhet betingat på inkludering. De mäter inte evidensen för inkludering."
+
+msgid ""
+"Conditional estimates may be unreliable when based on few included draws. "
+"Included draws are MCMC draws, not independent observations."
+msgstr ""
+"Betingade skattningar kan vara otillförlitliga när de bygger på få "
+"dragningar med inkludering. Dessa är MCMC-dragningar, inte oberoende "
+"observationer."
+
+msgid ""
+"The intercept is absorbed into the level component (local level, local "
+"linear trend or semi-local linear trend), so its regression coefficient is "
+"zero in every draw. Inclusion probabilities and conditional estimates do not"
+" apply; the intercept's contribution is part of the level."
+msgstr ""
+"Interceptet ingår i nivåkomponenten (lokal nivå, lokal linjär trend eller "
+"semilokal linjär trend), så dess regressionskoefficient är noll i varje "
+"dragning. Inkluderingssannolikheter och betingade skattningar är inte "
+"tillämpliga. Interceptets bidrag är en del av nivån."
+
+msgid ""
+"No retained draws included this predictor; conditional estimates are "
+"unavailable."
+msgstr ""
+"Prediktorn ingick inte i någon kvarvarande dragning. Betingade skattningar "
+"är inte tillgängliga."
+
+msgid ""
+"Only one retained draw included this predictor; its conditional SD and "
+"credible interval are unavailable."
+msgstr ""
+"Prediktorn ingick i endast en kvarvarande dragning. Dess betingade "
+"standardavvikelse och trovärdighetsintervall är inte tillgängliga."
+
+msgid "State Plots"
+msgstr "Tillståndsdiagram"
+
+msgid "Aggregated State"
+msgstr "Sammanlagt tillstånd"
+
+msgid "Time"
+msgstr "Tid"
+
+msgid "State contribution"
+msgstr "Tillståndsbidrag"
+
+msgid "Local level"
+msgstr "Lokal nivå"
+
+msgid "Local linear trend"
+msgstr "Lokal linjär trend"
+
+msgid "Semi-local linear trend"
+msgstr "Semilokal linjär trend"
+
+msgid "Component States"
+msgstr "Komponenttillstånd"
+
+msgid "Prediction Plot"
+msgstr "Prediktionsdiagram"
+
+msgid "Observed and predicted values"
+msgstr "Observerade och predicerade värden"
+
+msgid "Control Plots"
+msgstr "Kontrolldiagram"
+
+msgid ""
+"Control period end must be a whole number of at least 2 and cannot exceed "
+"the number of time points (%1$d)."
+msgstr ""
+"Kontrollperiodens slut måste vara ett heltal på minst 2 och får inte "
+"överstiga antalet tidpunkter (%1$d)."
+
+msgid "Threshold Plot"
+msgstr "Tröskeldiagram"
+
+msgid "Probability Plot"
+msgstr "Sannolikhetsdiagram"
+
+msgid ""
+"<i>Note.</i> The lower bound of the %1$.0f%% state credible interval first "
+"exceeds the upper control limit (%2$g&sigma;) at Time = %3$s."
+msgstr ""
+"<i>Anm.</i> Den undre gränsen för tillståndets %1$.0f %% "
+"trovärdighetsintervall överstiger för första gången den övre kontrollgränsen"
+" (%2$g&sigma;) vid Tid = %3$s."
+
+msgid ""
+"<i>Note.</i> The lower bound of the %1$.0f%% state credible interval does "
+"not exceed the upper control limit (%2$g&sigma;) at any time point."
+msgstr ""
+"<i>Anm.</i> Den undre gränsen för tillståndets %1$.0f %% "
+"trovärdighetsintervall överstiger inte den övre kontrollgränsen "
+"(%2$g&sigma;) vid någon tidpunkt."
+
+msgid "Probability"
+msgstr "Sannolikhet"
+
+msgid "Error Plots"
+msgstr "Feldiagram"
+
+msgid "Residual Plot"
+msgstr "Residualdiagram"
+
+msgid "Residual"
+msgstr "Residual"
+
+msgid "Forecast Error Plot"
+msgstr "Diagram över prognosfel"
+
+msgid "Forecast error"
+msgstr "Prognosfel"
+
+msgid ""
+"The p-values account for the %1$i estimated AR or MA coefficient (degrees of"
+" freedom: lag minus %1$i), so lag %1$i has no test and is not shown."
+msgid_plural ""
+"The p-values account for the %1$i estimated AR and MA coefficients (degrees "
+"of freedom: lag minus %1$i), so lags up to %1$i have no test and are not "
+"shown."
+msgstr[0] ""
+"p-värdena tar hänsyn till %1$i skattad AR- eller MA-koefficient "
+"(frihetsgrader: tidsförskjutning minus %1$i). Därför finns inget test vid "
+"tidsförskjutning %1$i, som inte visas."
+msgstr[1] ""
+"p-värdena tar hänsyn till %1$i skattade AR- och MA-koefficienter "
+"(frihetsgrader: tidsförskjutning minus %1$i). Därför finns inga test för "
+"tidsförskjutningar till och med %1$i, som inte visas."
+
+msgid "log(Frequency)"
+msgstr "log(frekvens)"
+
+msgid "log(Power)"
+msgstr "log(effekt)"
+
+#, c-format
+msgid "Augmented Dickey-Fuller %s"
+msgstr "Utökat Dickey–Fuller-test %s"
+
+#, c-format
+msgid "Phillips-Perron regression coefficient %s"
+msgstr "Phillips–Perron, regressionskoefficient %s"
+
+#, c-format
+msgid "Phillips-Perron studentized %s"
+msgstr "Studentiserat Phillips–Perron-test %s"
+
+#, c-format
+msgid "Kwiatkowski-Phillips-Schmidt-Shin Level %s"
+msgstr "Kwiatkowski–Phillips–Schmidt–Shin, nivå %s"
+
+#, c-format
+msgid "Kwiatkowski-Phillips-Schmidt-Shin Trend %s"
+msgstr "Kwiatkowski–Phillips–Schmidt–Shin, trend %s"
+
+msgid "Drift"
+msgstr "Drift"
